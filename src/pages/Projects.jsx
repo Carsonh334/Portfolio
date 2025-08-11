@@ -1,38 +1,53 @@
+import SectionHeader from "../components/SectionHeader";
+import Card from "../components/ui/Card";
+import Badge from "../components/ui/Badge";
 import { projects } from "../data/projects";
 
-function Projects() {
+export default function Projects() {
   return (
-    <main className="min-h-screen px-6 py-12 bg-white">
-      <div className="max-w-5xl mx-auto">
-        <h1 className="text-4xl font-bold text-blue-700 mb-10">Projects</h1>
+    <div>
+      <SectionHeader
+        eyebrow="Projects"
+        title="Things I’ve built"
+        intro="Some of the projects I have created, mostly from participating in hackathons."
+      />
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="border rounded-lg p-6 shadow hover:shadow-md transition"
-            >
-              <h2 className="text-2xl font-semibold text-gray-800 mb-2">
-                {project.title}
-              </h2>
-              <p className="text-gray-700 mb-3">{project.description}</p>
-              <p className="text-sm text-gray-500 mb-4">
-                <strong>Tech Stack:</strong> {project.tech.join(", ")}
-              </p>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-block text-blue-600 font-medium hover:underline"
-              >
-                View Project →
-              </a>
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {projects.map((p) => (
+          <Card key={p.title} className="hover:shadow transition">
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-slate-100">
+              {p.title}
+            </h3>
+
+            <p className="mt-2 text-gray-700 dark:text-slate-300">
+              {p.description}
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {p.tech.map((t) => (
+                <Badge key={t}>{t}</Badge>
+              ))}
             </div>
-          ))}
-        </div>
+
+            <div className="mt-5">
+              {p.link && p.link !== "#" ? (
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-blue-700 hover:underline dark:text-blue-400"
+                >
+                  View project
+                </a>
+              ) : (
+                <span className="text-sm text-gray-400 dark:text-slate-500">
+                  Write-up coming soon
+                </span>
+              )}
+            </div>
+          </Card>
+        ))}
       </div>
-    </main>
+    </div>
   );
 }
-
-export default Projects;

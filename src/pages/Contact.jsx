@@ -1,49 +1,52 @@
-function Contact() {
-  return (
-    <main className="min-h-screen px-6 py-12 bg-gray-50">
-      <div className="max-w-3xl mx-auto text-center">
-        <h1 className="text-4xl font-bold text-blue-700 mb-6">Get in Touch</h1>
-        <p className="text-lg text-gray-700 mb-8">
-          I'm always open to opportunities, collaboration, or a quick chat about
-          anything. Feel free to reach out!
-        </p>
+import SectionHeader from "../components/SectionHeader";
+import Card from "../components/ui/Card";
+import ButtonLink from "../components/ui/ButtonLink";
 
-        <div className="space-y-4 text-gray-800">
-          {/* <p>
-            Email:{" "}
-            <a
-              href="mailto:youremail@example.com"
-              className="text-blue-600 hover:underline"
-            >
-              youremail@example.com
-            </a>
-          </p> */}
-          <p>
-            GitHub:{" "}
-            <a
-              href="https://github.com/Carsonh334"
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 hover:underline"
-            >
-              github.com/Carsonh334
-            </a>
-          </p>
-          <p>
-            LinkedIn:{" "}
-            <a
-              href="https://linkedin.com/in/carson-hom"
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 hover:underline"
-            >
-              linkedin.com/in/carson-hom
-            </a>
-          </p>
-        </div>
+export default function Contact() {
+  return (
+    <div className="text-center">
+      <SectionHeader
+        eyebrow="Contact"
+        title="Connect with me"
+        intro="I’m open to Winter & Summer 2026 internships, and always happy to chat."
+      />
+
+      <div className="mt-10 max-w-2xl mx-auto">
+        <Card>
+          <div className="flex flex-col items-center gap-4">
+            <ButtonLink href="mailto:carsonhom@icloud.com">Email me</ButtonLink>
+
+            <div className="flex items-center gap-4 text-gray-600 dark:text-gray-300">
+              <a
+                href="https://github.com/Carsonh334"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                GitHub
+              </a>
+              <span className="text-gray-300 dark:text-slate-600">•</span>
+              <a
+                href="https://linkedin.com/in/carson-hom"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                LinkedIn
+              </a>
+              <span className="text-gray-300 dark:text-slate-600">•</span>
+              <a
+                href="/Carson_Hom_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-blue-600 dark:hover:text-blue-400"
+              >
+                Resume
+              </a>
+            </div>
+          </div>
+        </Card>
       </div>
-    </main>
+    </div>
   );
 }
-
-export default Contact;
