@@ -1,21 +1,32 @@
-# Carson Hom — Personal Portfolio
+# Carson Hom Personal Portfolio
 
-Welcome to my personal portfolio site! Built with [React](https://reactjs.org/), [Vite](https://vitejs.dev/), and [Tailwind CSS](https://tailwindcss.com/), this site showcases my background, projects, goals, and how to get in touch.
+React, Vite, and Tailwind CSS portfolio for Carson Hom's co-op ePortfolio and internship applications.
 
-**Live site:** [carsonh-portfolio.vercel.app](https://portfolio-git-main-carson-homs-projects.vercel.app)
+## Contents
+
+- Professional introduction with profile photo
+- About Me video
+- Downloadable resume
+- Technical project case studies
+- Contact links
 
 ## Tech Stack
 
-- **Frontend:** React + Vite
-- **Styling:** Tailwind CSS
-- **Deployment:** Vercel
+- React
+- Vite
+- Tailwind CSS
+- Vercel
 
----
+## Local Development
 
-## 📬 Contact
+```bash
+npm install
+npm run dev
+```
 
-Feel free to reach out via:
+## Verification
 
-- LinkedIn: [linkedin.com/in/carson-hom](https://linkedin.com/in/carson-hom)
-
----
+```bash
+npm run lint
+npm run build
+```

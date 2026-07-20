@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import ThemeToggle from "./ThemeToggle";
+
+const items = [
+  { label: "Home", href: "#home", id: "home" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "Resume", href: "#resume", id: "resume" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Contact", href: "#contact", id: "contact" },
+];
 
 function Navbar() {
-  const items = [
-    { label: "Home", href: "#home", id: "home" },
-    { label: "About", href: "#about", id: "about" },
-    { label: "Goals", href: "#goals", id: "goals" },
-    { label: "Projects", href: "#projects", id: "projects" },
-    { label: "Contact", href: "#contact", id: "contact" },
-  ];
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
@@ -60,7 +60,7 @@ function Navbar() {
                     bg-white/80 dark:bg-slate-900/80 backdrop-blur
                     supports-[backdrop-filter]:bg-white/60 supports-[backdrop-filter]:dark:bg-slate-900/60"
     >
-      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Link
           to="/"
           onClick={(e) => {
@@ -77,8 +77,8 @@ function Navbar() {
           Carson Hom
         </Link>
 
-        <div className="flex items-center gap-4">
-          <ul className="flex gap-6 text-sm md:text-base font-medium">
+        <div className="w-full sm:w-auto">
+          <ul className="flex flex-wrap justify-center gap-2 text-sm font-medium sm:justify-end md:text-base">
             {items.map(({ label, href, id }) => {
               const isActive = activeSection === id;
               return (
@@ -87,10 +87,10 @@ function Navbar() {
                     href={href}
                     onClick={() => setActiveSection(id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`transition ${
+                    className={`inline-flex rounded-lg px-3 py-2 transition ${
                       isActive
-                        ? "text-blue-600 dark:text-blue-400 font-semibold"
-                        : "text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
+                        ? "bg-blue-50 text-blue-700 dark:bg-slate-800 dark:text-blue-300"
+                        : "text-gray-700 hover:bg-slate-100 hover:text-blue-700 dark:text-gray-300 dark:hover:bg-slate-800 dark:hover:text-blue-300"
                     }`}
                   >
                     {label}
@@ -99,7 +99,6 @@ function Navbar() {
               );
             })}
           </ul>
-          {/* <ThemeToggle /> */}
         </div>
       </div>
     </nav>
